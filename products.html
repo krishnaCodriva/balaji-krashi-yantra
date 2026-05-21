@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse our full range of agriculture machinery — Tractors, Cultivators, Harvesters, Threshers, Rotavators, Sprayers and more.">
+  <title>Products — Balaji Krashi Yantra</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Hidden anchor targets for CSS :target filter — must be at top -->
+<span id="filter-all"></span>
+<span id="filter-tractor"></span>
+<span id="filter-harvest"></span>
+<span id="filter-soil"></span>
+<span id="filter-spray"></span>
+
+<!-- Hidden anchor targets for CSS :target modals -->
+<span id="modal-harvesters"></span>
+<span id="modal-sprayers"></span>
+<span id="modal-tractors"></span>
+<span id="modal-cultivators"></span>
+<span id="modal-threshers"></span>
+<span id="modal-rotavators"></span>
+<span id="modal-seeddrills"></span>
+<span id="modal-plough"></span>
+
+<input type="checkbox" id="nav-toggle">
+
+<header class="header">
+  <div class="logo">🌾 Balaji Krashi Yantra</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html" class="active">Products</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <a href="tel:+919876543210" class="call-btn">📞 Call Now</a>
+  <label for="nav-toggle" class="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </label>
+</header>
+
+<nav class="mobile-nav">
+  <label for="nav-toggle" style="position:absolute;top:20px;right:24px;font-size:28px;color:#fff;cursor:pointer;">✕</label>
+  <a href="index.html">Home</a>
+  <a href="products.html" class="active">Products</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="tel:+919876543210" class="call-btn">📞 Call Now</a>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════════ -->
+<section class="products-hero">
+  <div class="hero-inner">
+    <span class="hero-page-tag">🚜 8 Product Categories</span>
+    <h1>Our <span class="accent">Agriculture</span><br>Machinery</h1>
+    <p>Reliable machines built for better farming productivity and profit — all under one roof.</p>
+    <!-- Search bar links to products section — acts as anchor jump -->
+    <div class="hero-search-bar">
+      <input type="text" placeholder="Search by category name below ↓" readonly>
+      <a href="#prod-section">Browse All ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRODUCT GRID ══════════════════════════════════ -->
+<section class="section bg-white" id="prod-section">
+  <div class="container">
+
+    <!-- Filter tabs — pure CSS :target -->
+    <div class="filter-bar">
+      <a href="#filter-all"     class="filter-btn">All Products</a>
+      <a href="#filter-tractor" class="filter-btn">Tractors</a>
+      <a href="#filter-harvest" class="filter-btn">Harvesting</a>
+      <a href="#filter-soil"    class="filter-btn">Soil Prep</a>
+      <a href="#filter-spray"   class="filter-btn">Spraying</a>
+    </div>
+
+    <div class="prod-grid">
+
+      <div class="prod-card" data-cat="harvest" data-reveal>
+        <div class="prod-img-wrap">
+          <span class="prod-badge">New Arrival</span>
+          <img src="https://mahindrafarmmachinery.com/sites/default/files/2024-12/8.%20Combine%20Harvester%20Working%2C%20Uses%2C%20and%20Importance-min%20%281%29_0.jpg" alt="Harvester" loading="lazy">
+          <div class="prod-overlay">
+            <a href="#modal-harvesters" class="prod-enquire-link">📩 Quick Enquiry</a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <h3>Harvesters</h3>
+          <p>Modern combine harvesters for fast and efficient crop cutting — saves time and labour cost.</p>
+          <div class="prod-footer">
+            <span class="prod-avail">In Stock</span>
+            <a href="tel:+919876543210" class="prod-call">📞 Call for Price</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-cat="spray" data-reveal>
+        <div class="prod-img-wrap">
+          <span class="prod-badge">Farmer Choice</span>
+          <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399" alt="Sprayer" loading="lazy">
+          <div class="prod-overlay">
+            <a href="#modal-sprayers" class="prod-enquire-link">📩 Quick Enquiry</a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <h3>Sprayers</h3>
+          <p>Power sprayers for pesticides and fertilizer applications — uniform coverage, less waste.</p>
+          <div class="prod-footer">
+            <span class="prod-avail">In Stock</span>
+            <a href="tel:+919876543210" class="prod-call">📞 Call for Price</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-cat="tractor" data-reveal>
+        <div class="prod-img-wrap">
+          <span class="prod-badge">Best Seller</span>
+          <img src="https://thumbs.dreamstime.com/b/mahindra-tractor-yuvo-di-front-weights-land-wheel-drive-four-red-rise-hp-horse-power-headlight-silencer-tire-seat-indian-no-best-208712405.jpg?w=992" alt="Tractor" loading="lazy">
+          <div class="prod-overlay">
+            <a href="#modal-tractors" class="prod-enquire-link">📩 Quick Enquiry</a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <h3>Tractors</h3>
+          <p>Multiple HP range tractors from Mahindra, Sonalika, New Holland — for every farming need.</p>
+          <div class="prod-footer">
+            <span class="prod-avail">In Stock</span>
+            <a href="tel:+919876543210" class="prod-call">📞 Call for Price</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-cat="soil" data-reveal>
+        <div class="prod-img-wrap">
+          <span class="prod-badge">Heavy Duty</span>
+          <img src="https://as2.ftcdn.net/v2/jpg/02/76/40/27/1000_F_276402755_knscgeyJSucPlUR57XS70tzAEkcYrTxR.jpg" alt="Cultivator" loading="lazy">
+          <div class="prod-overlay">
+            <a href="#modal-cultivators" class="prod-enquire-link">📩 Quick Enquiry</a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <h3>Cultivators</h3>
+          <p>Durable cultivators for deep tillage and superior soil preparation before sowing.</p>
+          <div class="prod-footer">
+            <span class="prod-avail">In Stock</span>
+            <a href="tel:+919876543210" class="prod-call">📞 Call for Price</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-cat="harvest" data-reveal>
+        <div class="prod-img-wrap">
+          <span class="prod-badge">Popular</span>
+          <img src="https://www.shutterstock.com/image-photo/15-august-2022-sikar-india-260nw-2211519115.jpg" alt="Thresher" loading="lazy">
+          <div class="prod-overlay">
+            <a href="#modal-threshers" class="prod-enquire-link">📩 Quick Enquiry</a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <h3>Threshers</h3>
+          <p>Efficient multi-crop threshers that drastically reduce harvest time and manual effort.</p>
+          <div class="prod-footer">
+            <span class="prod-avail">In Stock</span>
+            <a href="tel:+919876543210" class="prod-call">📞 Call for Price</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-cat="soil" data-reveal>
+        <div class="prod-img-wrap">
+          <span class="prod-badge">Top Quality</span>
+          <img src="https://cpimg.tistatic.com/09973672/b/4/50HP-Agricultural-Tractor-Rotavator-7-Feet-48-Blade..jpg" alt="Rotavator" loading="lazy">
+          <div class="prod-overlay">
+            <a href="#modal-rotavators" class="prod-enquire-link">📩 Quick Enquiry</a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <h3>Rotavators</h3>
+          <p>High-speed soil preparation machines with reinforced blades for perfect seedbed creation.</p>
+          <div class="prod-footer">
+            <span class="prod-avail">In Stock</span>
+            <a href="tel:+919876543210" class="prod-call">📞 Call for Price</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-cat="soil" data-reveal>
+        <div class="prod-img-wrap">
+          <span class="prod-badge">Advanced</span>
+          <img src="https://thumbs.dreamstime.com/b/farmer-loading-up-seed-drill-ready-drilling-back-view-modern-john-deere-green-being-loaded-to-plant-field-69977629.jpg" alt="Seed Drill" loading="lazy">
+          <div class="prod-overlay">
+            <a href="#modal-seeddrills" class="prod-enquire-link">📩 Quick Enquiry</a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <h3>Seed Drills</h3>
+          <p>Precision seed drilling for uniform plantation and consistently higher yield per acre.</p>
+          <div class="prod-footer">
+            <span class="prod-avail">In Stock</span>
+            <a href="tel:+919876543210" class="prod-call">📞 Call for Price</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card" data-cat="soil" data-reveal>
+        <div class="prod-img-wrap">
+          <span class="prod-badge">Strong Build</span>
+          <img src="https://w0.peakpx.com/wallpaper/915/442/HD-wallpaper-farmer-field-cows-farming-farm-ploughing-cattle-india-cultivation-indian-thumbnail.jpg" alt="Plough" loading="lazy">
+          <div class="prod-overlay">
+            <a href="#modal-plough" class="prod-enquire-link">📩 Quick Enquiry</a>
+          </div>
+        </div>
+        <div class="prod-body">
+          <h3>Plough</h3>
+          <p>Heavy-duty plough machines built for efficient deep land preparation and turning.</p>
+          <div class="prod-footer">
+            <span class="prod-avail">In Stock</span>
+            <a href="tel:+919876543210" class="prod-call">📞 Call for Price</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ════════════════════════════════════════ -->
+<section class="why-products">
+  <div class="container">
+    <div class="section-title" data-reveal>
+      <h2>What You Gain When You Buy From Us</h2>
+      <p>Every purchase is backed by real benefits that protect your investment and boost your farm's productivity</p>
+    </div>
+    <div class="benefit-grid">
+      <div class="benefit-card" data-reveal>
+        <span class="b-icon">✅</span>
+        <h4>100% Genuine Machinery</h4>
+        <p>Every machine comes directly from certified brands. No duplicates, no shortcuts — your money buys real value.</p>
+      </div>
+      <div class="benefit-card" data-reveal>
+        <span class="b-icon">💰</span>
+        <h4>Lowest Price Guarantee</h4>
+        <p>We match or beat any competitor's price. Best deal without compromising on quality or after-sale support.</p>
+      </div>
+      <div class="benefit-card" data-reveal>
+        <span class="b-icon">🔧</span>
+        <h4>Spare Parts Always Available</h4>
+        <p>No waiting weeks for parts. Genuine spare parts stocked for all major machines — zero downtime for you.</p>
+      </div>
+      <div class="benefit-card" data-reveal>
+        <span class="b-icon">🚚</span>
+        <h4>Fast Doorstep Delivery</h4>
+        <p>We deliver quickly and safely to your location, so you can start farming without unnecessary delays.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ENQUIRY MODALS — CSS :target (no JS) ══════════
+     Clicking the anchor (#modal-xxx) sets :target
+     which reveals the modal via CSS opacity + pointer-events -->
+
+<div class="modal-backdrop" id="modal-harvesters">
+  <div class="modal">
+    <a href="#prod-section" class="modal-close">✕</a>
+    <h3>📩 Quick Enquiry</h3>
+    <p>Interested in <strong>Harvesters</strong>? Fill your details — we'll call you back!</p>
+    <form class="modal-form" action="contact.html">
+      <input type="text" placeholder="Your Name *" required>
+      <input type="tel" placeholder="Phone Number *" required>
+      <a href="contact.html" class="submit-link">Send Enquiry →</a>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-sprayers">
+  <div class="modal">
+    <a href="#prod-section" class="modal-close">✕</a>
+    <h3>📩 Quick Enquiry</h3>
+    <p>Interested in <strong>Sprayers</strong>? Fill your details — we'll call you back!</p>
+    <form class="modal-form" action="contact.html">
+      <input type="text" placeholder="Your Name *" required>
+      <input type="tel" placeholder="Phone Number *" required>
+      <a href="contact.html" class="submit-link">Send Enquiry →</a>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-tractors">
+  <div class="modal">
+    <a href="#prod-section" class="modal-close">✕</a>
+    <h3>📩 Quick Enquiry</h3>
+    <p>Interested in <strong>Tractors</strong>? Fill your details — we'll call you back!</p>
+    <form class="modal-form" action="contact.html">
+      <input type="text" placeholder="Your Name *" required>
+      <input type="tel" placeholder="Phone Number *" required>
+      <a href="contact.html" class="submit-link">Send Enquiry →</a>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-cultivators">
+  <div class="modal">
+    <a href="#prod-section" class="modal-close">✕</a>
+    <h3>📩 Quick Enquiry</h3>
+    <p>Interested in <strong>Cultivators</strong>? Fill your details — we'll call you back!</p>
+    <form class="modal-form" action="contact.html">
+      <input type="text" placeholder="Your Name *" required>
+      <input type="tel" placeholder="Phone Number *" required>
+      <a href="contact.html" class="submit-link">Send Enquiry →</a>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-threshers">
+  <div class="modal">
+    <a href="#prod-section" class="modal-close">✕</a>
+    <h3>📩 Quick Enquiry</h3>
+    <p>Interested in <strong>Threshers</strong>? Fill your details — we'll call you back!</p>
+    <form class="modal-form" action="contact.html">
+      <input type="text" placeholder="Your Name *" required>
+      <input type="tel" placeholder="Phone Number *" required>
+      <a href="contact.html" class="submit-link">Send Enquiry →</a>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-rotavators">
+  <div class="modal">
+    <a href="#prod-section" class="modal-close">✕</a>
+    <h3>📩 Quick Enquiry</h3>
+    <p>Interested in <strong>Rotavators</strong>? Fill your details — we'll call you back!</p>
+    <form class="modal-form" action="contact.html">
+      <input type="text" placeholder="Your Name *" required>
+      <input type="tel" placeholder="Phone Number *" required>
+      <a href="contact.html" class="submit-link">Send Enquiry →</a>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-seeddrills">
+  <div class="modal">
+    <a href="#prod-section" class="modal-close">✕</a>
+    <h3>📩 Quick Enquiry</h3>
+    <p>Interested in <strong>Seed Drills</strong>? Fill your details — we'll call you back!</p>
+    <form class="modal-form" action="contact.html">
+      <input type="text" placeholder="Your Name *" required>
+      <input type="tel" placeholder="Phone Number *" required>
+      <a href="contact.html" class="submit-link">Send Enquiry →</a>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-plough">
+  <div class="modal">
+    <a href="#prod-section" class="modal-close">✕</a>
+    <h3>📩 Quick Enquiry</h3>
+    <p>Interested in <strong>Plough</strong>? Fill your details — we'll call you back!</p>
+    <form class="modal-form" action="contact.html">
+      <input type="text" placeholder="Your Name *" required>
+      <input type="tel" placeholder="Phone Number *" required>
+      <a href="contact.html" class="submit-link">Send Enquiry →</a>
+    </form>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">🌾 Balaji Krashi Yantra</div>
+      <p>Your trusted partner for agriculture machinery since 2015. Serving farmers across the region with genuine machinery and expert support.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Quick Links</h5>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-contact">
+      <h5>Contact</h5>
+      <p>📞 +91 98765 43210</p>
+      <p>✉ balajikrashi@gmail.com</p>
+      <p>📍 Main Market Road, Uttar Pradesh</p>
+      <p>🕒 Mon–Sat: 9 AM – 7 PM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Balaji Krashi Yantra. All rights reserved.</span>
+    <span>Trusted Agriculture Machinery Dealer</span>
+  </div>
+</footer>
+
+</body>
+</html>

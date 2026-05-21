@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Balaji Krashi Yantra — Trusted Agriculture Machinery Dealer. Tractors, Cultivators, Threshers, Spare Parts and Service.">
+  <title>Balaji Krashi Yantra | Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CSS checkbox — controls mobile nav open/close (no JS) -->
+<input type="checkbox" id="nav-toggle">
+
+<!-- ═══ HEADER ═══════════════════════════════════════ -->
+<header class="header">
+  <div class="logo">🌾 Balaji Krashi Yantra</div>
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="products.html">Products</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <a href="tel:+919876543210" class="call-btn">📞 Call Now</a>
+  <!-- Label acts as hamburger button — toggles checkbox -->
+  <label for="nav-toggle" class="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </label>
+</header>
+
+<!-- Mobile Nav — shown via CSS :checked selector -->
+<nav class="mobile-nav">
+  <label for="nav-toggle" style="position:absolute;top:20px;right:24px;font-size:28px;color:#fff;cursor:pointer;">✕</label>
+  <a href="index.html" class="active">Home</a>
+  <a href="products.html">Products</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="tel:+919876543210" class="call-btn">📞 Call Now</a>
+</nav>
+
+<!-- ═══ HERO (Video Background) ══════════════════════ -->
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="bg.webm" type="video/webm">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Established 2015</span>
+    <h1>Powering India's <span>Farming</span><br>Since a Decade</h1>
+    <p>Tractors • Cultivators • Threshers • Rotavators • Genuine Spare Parts • Expert Service</p>
+    <div class="hero-btns">
+      <a href="products.html" class="btn-primary">Explore Products</a>
+      <a href="contact.html" class="btn-outline">Contact Us</a>
+    </div>
+  </div>
+  <!-- Static mute icon — video is always muted (autoplay requires muted) -->
+  <div class="video-mute-note" title="Video plays muted">🔇</div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ═══ FEATURED PRODUCTS ════════════════════════════ -->
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-title" data-reveal>
+      <h2>Featured Products</h2>
+      <p>Top-rated agriculture machinery chosen by thousands of farmers</p>
+    </div>
+    <div class="card-grid">
+      <div class="card" data-reveal>
+        <img src="https://thumbs.dreamstime.com/b/mahindra-tractor-yuvo-di-front-weights-land-wheel-drive-four-red-rise-hp-horse-power-headlight-silencer-tire-seat-indian-no-best-208712405.jpg?w=992" alt="Tractor" loading="lazy">
+        <div class="card-body">
+          <span class="badge">Best Seller</span>
+          <h3>Tractors</h3>
+          <p>High performance tractors for all farming needs — multiple HP options available.</p>
+        </div>
+      </div>
+      <div class="card" data-reveal>
+        <img src="https://as2.ftcdn.net/v2/jpg/02/76/40/27/1000_F_276402755_knscgeyJSucPlUR57XS70tzAEkcYrTxR.jpg" alt="Cultivator" loading="lazy">
+        <div class="card-body">
+          <span class="badge">Heavy Duty</span>
+          <h3>Cultivators</h3>
+          <p>Heavy duty cultivators designed for deep tillage and superior soil preparation.</p>
+        </div>
+      </div>
+      <div class="card" data-reveal>
+        <img src="https://www.shutterstock.com/image-photo/15-august-2022-sikar-india-260nw-2211519115.jpg" alt="Thresher" loading="lazy">
+        <div class="card-body">
+          <span class="badge">Popular</span>
+          <h3>Threshers</h3>
+          <p>Efficient multi-crop threshers that cut harvest time drastically.</p>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:36px;">
+      <a href="products.html" class="btn-primary">View All Products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY CHOOSE US ════════════════════════════════ -->
+<section class="section bg-green">
+  <div class="container">
+    <div class="section-title" data-reveal>
+      <h2>Why Choose Us</h2>
+      <p>Thousands of farmers trust us — here is what sets us apart</p>
+    </div>
+    <div class="grid-3">
+      <div class="box" data-reveal>✔ Genuine Machinery</div>
+      <div class="box" data-reveal>✔ Best Price Guarantee</div>
+      <div class="box" data-reveal>✔ On-Site Service Support</div>
+      <div class="box" data-reveal>✔ Spare Parts Available</div>
+      <div class="box" data-reveal>✔ Expert Guidance</div>
+      <div class="box" data-reveal>✔ Fast Delivery</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CUSTOMER REVIEWS ══════════════════════════════ -->
+<section class="section reviews-section">
+  <div class="container">
+    <div class="section-title" data-reveal>
+      <h2>What Farmers Say</h2>
+      <p>Real feedback from real customers across the region</p>
+    </div>
+    <div class="grid-3">
+      <div class="review-card" data-reveal>
+        <p>"Best tractor dealer in the area. Very genuine machinery and amazing after-sales service!"</p>
+        <div class="review-stars">★★★★★ — Ramesh Kumar</div>
+      </div>
+      <div class="review-card" data-reveal>
+        <p>"Affordable and reliable. They guided me to pick the right HP tractor for my fields."</p>
+        <div class="review-stars">★★★★★ — Suresh Patel</div>
+      </div>
+      <div class="review-card" data-reveal>
+        <p>"Good quality agriculture tools and very fast spare parts availability. Highly recommended."</p>
+        <div class="review-stars">★★★★★ — Mohan Singh</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">🌾 Balaji Krashi Yantra</div>
+      <p>Your trusted partner for agriculture machinery since 2015. Serving farmers across the region with genuine machinery and expert support.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Quick Links</h5>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-contact">
+      <h5>Contact</h5>
+      <p>📞 +91 98765 43210</p>
+      <p>✉ balajikrashi@gmail.com</p>
+      <p>📍 Main Market Road, Uttar Pradesh</p>
+      <p>🕒 Mon–Sat: 9 AM – 7 PM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Balaji Krashi Yantra. All rights reserved.</span>
+    <span>Trusted Agriculture Machinery Dealer</span>
+  </div>
+</footer>
+
+</body>
+</html>

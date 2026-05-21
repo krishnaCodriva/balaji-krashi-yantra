@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Balaji Krashi Yantra — reach us for machinery enquiries, service bookings, and spare parts.">
+  <title>Contact — Balaji Krashi Yantra</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+
+    /* ── Valid state — green border ────────────────── */
+    .field-group input:not(:placeholder-shown):valid,
+    .field-group textarea:not(:placeholder-shown):valid {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+    .field-group select:valid {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    /* ── Invalid state — red border ─────────────────
+       Only trigger AFTER user has typed (:not(:placeholder-shown))
+       Prevents red borders on page load                          */
+    .field-group input:not(:placeholder-shown):invalid,
+    .field-group textarea:not(:placeholder-shown):invalid {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+    .field-group select:invalid {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    /* ── Focus ring colour changes on valid/invalid ─ */
+    .field-group input:not(:placeholder-shown):invalid:focus,
+    .field-group textarea:not(:placeholder-shown):invalid:focus,
+    .field-group select:invalid:focus {
+      box-shadow: 0 0 0 3px rgba(239,68,68,.15);
+      border-color: #ef4444;
+    }
+    .field-group input:not(:placeholder-shown):valid:focus,
+    .field-group textarea:not(:placeholder-shown):valid:focus,
+    .field-group select:valid:focus {
+      box-shadow: 0 0 0 3px rgba(22,163,74,.15);
+      border-color: #16a34a;
+    }
+
+    /* ── Floating label colour changes ─────────────── */
+    .field-group input:not(:placeholder-shown):valid ~ label,
+    .field-group textarea:not(:placeholder-shown):valid ~ label,
+    .field-group select:valid ~ label {
+      color: #16a34a;
+    }
+    .field-group input:not(:placeholder-shown):invalid ~ label,
+    .field-group textarea:not(:placeholder-shown):invalid ~ label,
+    .field-group select:invalid ~ label {
+      color: #ef4444;
+    }
+
+    /* ── ✓ / ✗ icon appended to floating label ──────
+       Valid → green ✓ after label text
+       Invalid → red ✗ after label text                */
+    .field-group input:not(:placeholder-shown):valid ~ label::after {
+      content: ' ✓';
+      color: #16a34a;
+      font-weight: 900;
+    }
+    .field-group input:not(:placeholder-shown):invalid ~ label::after,
+    .field-group select:invalid ~ label::after {
+      content: ' ✗';
+      color: #ef4444;
+      font-weight: 900;
+    }
+
+    /* ── Error message span ─────────────────────────
+       Each .field-group has a <span class="err-msg"> at the bottom.
+       Hidden by default. Slides in when field is invalid.        */
+    .err-msg {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ef4444;
+      padding-left: 4px;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height .25s ease, opacity .2s ease, margin .2s ease;
+    }
+    /* Show error: user typed + value invalid */
+    .field-group input:not(:placeholder-shown):invalid ~ .err-msg,
+    .field-group textarea:not(:placeholder-shown):invalid ~ .err-msg,
+    .field-group select:invalid ~ .err-msg {
+      max-height: 24px;
+      opacity: 1;
+      margin-top: 5px;
+    }
+
+    /* ── Submit button — dimmed when form has errors ─
+       CSS :has() checks if form CONTAINS any :invalid input.
+       If yes → button gets dimmed look + not-allowed cursor.
+       NOTE: button is NOT actually disabled (disabled attr
+       would prevent HTML5 tooltip popups from appearing).        */
+    .contact-form:has(input:invalid) .submit-btn,
+    .contact-form:has(select:invalid) .submit-btn {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+    .contact-form:has(input:valid):has(select:valid) .submit-btn {
+      opacity: 1;
+      cursor: pointer;
+    }
+
+    /* ── Hint text below phone field ─────────────── */
+    .field-hint {
+      display: block;
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 4px;
+      padding-left: 4px;
+    }
+
+    /* ── Character limit hint below message field ─── */
+    .char-hint {
+      display: block;
+      font-size: 11px;
+      color: #9ca3af;
+      text-align: right;
+      margin-top: 3px;
+    }
+
+    /* ── Required note below submit button ──────── */
+    .required-note {
+      font-size: 12px;
+      color: #9ca3af;
+      text-align: center;
+      margin-top: 10px;
+      display: block;
+    }
+
+    /* ═══════════════════════════════════════════════
+       SUCCESS SCREEN — CSS :target trick
+       ═══════════════════════════════════════════════
+       A hidden <span id="sent"> lives before .form-card.
+       Form action="#sent" → on submit → URL = contact.html#sent
+       → #sent becomes :target
+       → CSS hides .contact-form, reveals .success-box
+
+       "~" is the CSS general sibling combinator.
+       #sent:target ~ .form-card means:
+       "select .form-card that is a sibling AFTER #sent
+        when #sent is the :target"
+    ═══════════════════════════════════════════════ */
+    #sent:target ~ .form-card .contact-form { display: none; }
+    #sent:target ~ .form-card .success-box  { display: flex; }
+
+    .success-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 20px;
+      gap: 14px;
+      min-height: 340px;
+    }
+    .success-tick {
+      font-size: 64px;
+      animation: popIn .55s cubic-bezier(.34,1.56,.64,1) both;
+      display: block;
+    }
+    .success-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: #14532d;
+      font-weight: 900;
+      margin: 0;
+    }
+    .success-box p {
+      font-size: 15px;
+      color: #6b7280;
+      max-width: 310px;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .success-box a {
+      margin-top: 6px;
+      display: inline-block;
+      padding: 12px 28px;
+      background: #14532d;
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      transition: background .25s;
+    }
+    .success-box a:hover { background: #16a34a; }
+
+    @keyframes popIn {
+      from { transform: scale(0) rotate(-15deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+    }
+
+  </style>
+</head>
+<body>
+
+<input type="checkbox" id="nav-toggle">
+
+<!-- ═══ HEADER ═══════════════════════════════════════ -->
+<header class="header">
+  <div class="logo">🌾 Balaji Krashi Yantra</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+  <a href="tel:+919876543210" class="call-btn">📞 Call Now</a>
+  <label for="nav-toggle" class="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </label>
+</header>
+
+<!-- Mobile nav -->
+<nav class="mobile-nav">
+  <label for="nav-toggle" style="position:absolute;top:20px;right:24px;font-size:28px;color:#fff;cursor:pointer;">✕</label>
+  <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="about.html">About</a>
+  <a href="contact.html" class="active">Contact</a>
+  <a href="tel:+919876543210" class="call-btn">📞 Call Now</a>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════════ -->
+<section class="contact-hero">
+  <div class="hero-inner">
+    <span class="hero-page-tag">📍 Uttar Pradesh, India</span>
+    <h1>Let's <span class="accent">Talk</span><br>Farming</h1>
+    <p>We're always ready to help farmers find the right machinery, spare parts, and service support.</p>
+    <div class="hero-pills">
+      <a href="tel:+919876543210" class="hero-pill">📞 +91 98765 43210</a>
+      <a href="mailto:balajikrashi@gmail.com" class="hero-pill">✉ balajikrashi@gmail.com</a>
+      <span class="hero-pill">🕒 Mon–Sat: 9AM–7PM</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT SECTION ═══════════════════════════════ -->
+<section class="contact-section">
+
+  <!--
+    Hidden anchor target for CSS :target success trick.
+    Must be placed as a sibling BEFORE .form-card.
+    When form submits to action="#sent" → this becomes :target.
+  -->
+  <span id="sent"></span>
+
+  <div class="contact-grid">
+
+    <!-- ── Info Card (left, dark) ───────────────── -->
+    <div class="info-card" data-reveal>
+      <h2>Contact Information</h2>
+      <p>Reach us through any channel — we're quick to respond.</p>
+
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div class="info-item-text">
+          <h4>Address</h4>
+          <p>Main Market Road, Your City,<br>Uttar Pradesh, India</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div class="info-item-text">
+          <h4>Phone</h4>
+          <a href="tel:+919876543210">+91 98765 43210</a>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">✉</div>
+        <div class="info-item-text">
+          <h4>Email</h4>
+          <a href="mailto:balajikrashi@gmail.com">balajikrashi@gmail.com</a>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕒</div>
+        <div class="info-item-text">
+          <h4>Business Hours</h4>
+          <p>Monday – Saturday: 9 AM – 7 PM</p>
+          <p style="color:#f87171;font-weight:600;font-size:13px;margin-top:3px;">Sunday: Closed</p>
+        </div>
+      </div>
+
+      <div class="info-divider"></div>
+      <p style="font-size:13px;color:rgba(255,255,255,.5);margin-bottom:10px;">Follow us</p>
+      <div class="info-social">
+        <a class="social-btn" href="#">📘</a>
+        <a class="social-btn" href="#">📸</a>
+        <a class="social-btn" href="#">🐦</a>
+        <a class="social-btn" href="#">▶</a>
+      </div>
+    </div>
+
+    <!-- ── Form Card (right, white) ─────────────── -->
+    <div class="form-card" data-reveal>
+      <h2>Send Us a Message</h2>
+      <p>Fill the form and we'll get back to you within 2 hours.</p>
+
+      <!--
+        VALIDATION NOTES:
+        • novalidate is REMOVED → browser HTML5 validation is ON
+        • action="#sent" → submits to the #sent anchor above
+          which triggers CSS :target to show success screen
+        • method="get" required so #sent hash appears in URL
+      -->
+      <form class="contact-form" action="#sent" method="get">
+
+        <div class="form-row">
+
+          <!-- Name field
+               required    → cannot be empty
+               minlength=2 → at least 2 characters
+               .err-msg    → shown via CSS when :invalid -->
+          <div class="field-group">
+            <input
+              type="text"
+              id="cName"
+              name="name"
+              placeholder=" "
+              required
+              minlength="2"
+              autocomplete="name"
+            >
+            <label for="cName">Your Name *</label>
+            <span class="err-msg">⚠ Enter your full name (min 2 chars)</span>
+          </div>
+
+          <!-- Phone field
+               required            → cannot be empty
+               pattern="[6-9][0-9]{9}" → Indian mobile: starts 6–9, total 10 digits
+               minlength / maxlength=10 → exactly 10 digits
+               .field-hint         → format tip always visible
+               .err-msg            → shown on invalid -->
+          <div class="field-group">
+            <input
+              type="tel"
+              id="cPhone"
+              name="phone"
+              placeholder=" "
+              required
+              pattern="[6-9][0-9]{9}"
+              minlength="10"
+              maxlength="10"
+              autocomplete="tel"
+            >
+            <label for="cPhone">Phone Number *</label>
+            <span class="field-hint">10-digit Indian number (e.g. 9876543210)</span>
+            <span class="err-msg">⚠ Enter a valid 10-digit Indian mobile number</span>
+          </div>
+
+        </div><!-- /.form-row -->
+
+        <!-- Email field
+             type="email" → browser validates @ and domain format
+             required     → cannot be empty -->
+        <div class="field-group">
+          <input
+            type="email"
+            id="cEmail"
+            name="email"
+            placeholder=" "
+            required
+            autocomplete="email"
+          >
+          <label for="cEmail">Email Address *</label>
+          <span class="err-msg">⚠ Enter a valid email (e.g. name@example.com)</span>
+        </div>
+
+        <!-- Subject select
+             required               → must choose an option
+             First option value=""  → empty value = :invalid state -->
+        <div class="field-group">
+          <select id="cSubject" name="subject" required>
+            <option value="" disabled selected></option>
+            <option value="tractor">Tractor Enquiry</option>
+            <option value="repair">Repair Service</option>
+            <option value="parts">Spare Parts</option>
+            <option value="other">Other</option>
+          </select>
+          <label for="cSubject">What can we help with? *</label>
+          <span class="err-msg">⚠ Please select a topic</span>
+        </div>
+
+        <!-- Message textarea
+             Optional — NOT required
+             minlength=10 → if user types, must be at least 10 chars
+             maxlength=500 → hard cap -->
+        <div class="field-group">
+          <textarea
+            id="cMsg"
+            name="message"
+            placeholder=" "
+            minlength="10"
+            maxlength="500"
+            rows="5"
+          ></textarea>
+          <label for="cMsg">Your Message (optional)</label>
+          <span class="char-hint">Max 500 characters</span>
+          <span class="err-msg">⚠ Message must be at least 10 characters if provided</span>
+        </div>
+
+        <!-- Submit button
+             CSS :has(:invalid) makes it look disabled when form is incomplete
+             It is NOT actually disabled so HTML5 tooltip popups still work -->
+        <button type="submit" class="submit-btn">
+          <span>Send Message</span><span>✉</span>
+        </button>
+
+        <span class="required-note">* Fields marked with asterisk are required</span>
+
+      </form><!-- /.contact-form -->
+
+      <!--
+        SUCCESS SCREEN
+        Hidden by default (display:none via CSS).
+        Revealed by CSS when #sent becomes :target after form submit.
+        "Send Another Message" link goes to contact.html (clears hash)
+        which hides the success screen and shows the form again.
+      -->
+      <div class="success-box">
+        <span class="success-tick">✅</span>
+        <h3>Message Sent!</h3>
+        <p>Thank you! We've received your message and will contact you within 2 hours.</p>
+        <a href="contact.html">← Send Another Message</a>
+      </div>
+
+    </div><!-- /.form-card -->
+
+  </div><!-- /.contact-grid -->
+</section>
+
+<!-- ═══ QUICK SUPPORT ═════════════════════════════════ -->
+<section class="support-section">
+  <div class="container">
+    <div class="section-title" data-reveal>
+      <h2>Quick Support Services</h2>
+      <p>Reach out and we'll connect you to the right support instantly</p>
+    </div>
+    <div class="support-cards-grid">
+      <div class="supp-card" data-reveal>
+        <span class="s-icon">🚜</span>
+        <h3>Tractor Booking</h3>
+        <p>Book tractors and heavy machines quickly. Our team will get back to you within 2 hours.</p>
+        <a href="tel:+919876543210" class="supp-action">Book Now →</a>
+      </div>
+      <div class="supp-card" data-reveal>
+        <span class="s-icon">⚙</span>
+        <h3>Spare Parts</h3>
+        <p>Original spare parts for all machines — check availability with a quick call or message.</p>
+        <a href="tel:+919876543210" class="supp-action">Check Parts →</a>
+      </div>
+      <div class="supp-card" data-reveal>
+        <span class="s-icon">🔧</span>
+        <h3>Repair Service</h3>
+        <p>Fast on-site repair and maintenance. Schedule a visit — our technicians come to you.</p>
+        <a href="tel:+919876543210" class="supp-action">Schedule →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MAP ════════════════════════════════════════════ -->
+<section class="map-section">
+  <div class="container">
+    <div class="section-title" data-reveal>
+      <h2>Find Our Store</h2>
+      <p>Visit our showroom for the best deals and hands-on machinery guidance</p>
+    </div>
+    <div class="map-box" data-reveal>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.8979693316!2d77.28485306825437!3d28.527554410963667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce3c5d5f5f5f5%3A0x5d8f4f5c5e5e5e5e!2sNoida%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1713980000000!5m2!1sen!2sin"
+        width="100%" height="380" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">🌾 Balaji Krashi Yantra</div>
+      <p>Your trusted partner for agriculture machinery since 2015. Serving farmers across the region with genuine machinery and expert support.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Quick Links</h5>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-contact">
+      <h5>Contact</h5>
+      <p>📞 +91 98765 43210</p>
+      <p>✉ balajikrashi@gmail.com</p>
+      <p>📍 Main Market Road, Uttar Pradesh</p>
+      <p>🕒 Mon–Sat: 9 AM – 7 PM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Balaji Krashi Yantra. All rights reserved.</span>
+    <span>Trusted Agriculture Machinery Dealer</span>
+  </div>
+</footer>
+
+</body>
+</html>
